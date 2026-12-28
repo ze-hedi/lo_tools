@@ -53,8 +53,18 @@ IF (HIGHS)
     list(APPEND Solver_sources
             ${CMAKE_CURRENT_LIST_DIR}/SolverHighs.cpp
             ${CMAKE_CURRENT_SOURCE_DIR}/private/SolverHighs.h
+            ${CMAKE_CURRENT_LIST_DIR}/SolverPdlp.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/private/SolverPdlp.h
     )
 ENDIF (HIGHS)
+
+#cuPDLPx
+IF (PDLP_GPU)
+    list(APPEND Solver_sources
+            ${CMAKE_CURRENT_LIST_DIR}/SolverPdlpGpu.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/private/SolverPdlpGpu.h
+    )
+ENDIF (PDLP_GPU)
 
 
 # ---------------------------------------------------------------------------
@@ -100,6 +110,17 @@ if (HIGHS)
             highs::highs
     )
     target_compile_definitions(solvers PRIVATE HIGHS=true)
+endif ()
+
+#cuPDLPx
+if (PDLP_GPU)
+    target_include_directories(solvers PRIVATE ${CUPDLPX_ROOT}/include)
+    target_link_libraries(solvers
+            PRIVATE
+            ${CUPDLPX_LIBRARY}
+            CUDA::cudart
+    )
+    target_compile_definitions(solvers PRIVATE PDLP_GPU=true)
 endif ()
 
 install(DIRECTORY include/antares-xpansion

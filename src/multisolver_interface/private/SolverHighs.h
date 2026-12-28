@@ -194,7 +194,7 @@ public:
     *************************************************************************************************/
 
 public:
-    void set_output_log_level(int loglevel) final;
+    void set_output_log_level(int loglevel) override;
     void set_algorithm(const std::string& algo) override;
     void set_threads(int n_threads) override;
     void set_optimality_gap(double gap) override;

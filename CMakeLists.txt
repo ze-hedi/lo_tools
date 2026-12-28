@@ -18,6 +18,17 @@ if (HIGHS)
     find_package(highs CONFIG REQUIRED)
 endif ()
 
+# PDLP on GPU with cuPDLPx, the model is held by HiGHS
+option(PDLP_GPU "Use cuPDLPx GPU PDLP solver (needs HIGHS and CUDA)" ON)
+if (PDLP_GPU)
+    if (NOT HIGHS)
+        message(FATAL_ERROR "PDLP_GPU requires HIGHS=ON")
+    endif ()
+    find_package(CUDAToolkit REQUIRED)
+    set(CUPDLPX_ROOT "$ENV{HOME}/code/pdlp/cuPDLPx" CACHE PATH "cuPDLPx source tree, built in <root>/build")
+    find_library(CUPDLPX_LIBRARY cupdlpx PATHS ${CUPDLPX_ROOT}/build NO_DEFAULT_PATH REQUIRED)
+endif ()
+
 # Kept so the copied modules resolve ${PROJECT_NAME}::xpansion_interfaces
 add_subdirectory(src/xpansion_interfaces)
 add_subdirectory(src/multisolver_interface)

@@ -8,6 +8,10 @@
 #endif
 #ifdef HIGHS
 #include "SolverHighs.h"
+#include "SolverPdlp.h"
+#endif
+#ifdef PDLP_GPU
+#include "SolverPdlpGpu.h"
 #endif
 #include "antares-xpansion/multisolver_interface/SolverConfig.h"
 #include "antares-xpansion/multisolver_interface/SolverFactory.h"
@@ -23,6 +27,8 @@ const char* CBC_STR("CBC");
 const char* CLP_STR("CLP");
 const char* XPRESS_STR("XPRESS");
 const char* HIGHS_STR("HIGHS");
+const char* PDLP_STR("PDLP");
+const char* PDLP_GPU_STR("PDLP_GPU");
 
 #include "antares-xpansion/xpansion_interfaces/LogUtils.h"
 std::vector<std::string> available_solvers;
@@ -44,6 +50,13 @@ void GetAvailableSolversInternal(std::shared_ptr<ILoggerXpansion> logger)
 #endif
 #ifdef HIGHS
         available_solvers.emplace_back(HIGHS_STR);
+        available_solvers.emplace_back(PDLP_STR);
+#endif
+#ifdef PDLP_GPU
+        if (SolverPdlpGpu::is_cuda_device_available())
+        {
+            available_solvers.emplace_back(PDLP_GPU_STR);
+        }
 #endif
     }
 }
@@ -72,6 +85,10 @@ std::vector<std::string> SolverLoader::GetSupportedSolvers()
 #endif
 #ifdef HIGHS
         supported_solvers.emplace_back(HIGHS_STR);
+        supported_solvers.emplace_back(PDLP_STR);
+#endif
+#ifdef PDLP_GPU
+        supported_solvers.emplace_back(PDLP_GPU_STR);
 #endif
     }
     return supported_solvers;
@@ -158,6 +175,16 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(
     {
         ret = std::make_shared<SolverHighs>();
     }
+    else if (solver_config == PDLP_STR)
+    {
+        ret = std::make_shared<SolverPdlp>();
+    }
+#endif
+#ifdef PDLP_GPU
+    else if (solver_config == PDLP_GPU_STR)
+    {
+        ret = std::make_shared<SolverPdlpGpu>();
+    }
 #endif
 #ifdef COIN_OR
     else if (solver_config == CLP_STR)
@@ -193,6 +220,16 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(const SolverConfig&
     else if (solver_config == HIGHS_STR)
     {
         ret = std::make_shared<SolverHighs>();
+    }
+    else if (solver_config == PDLP_STR)
+    {
+        ret = std::make_shared<SolverPdlp>();
+    }
+#endif
+#ifdef PDLP_GPU
+    else if (solver_config == PDLP_GPU_STR)
+    {
+        ret = std::make_shared<SolverPdlpGpu>();
     }
 #endif
 #ifdef COIN_OR
@@ -238,6 +275,16 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(
     if (solver_config == HIGHS_STR)
     {
         return create<SolverHighs>(log_manager);
+    }
+    if (solver_config == PDLP_STR)
+    {
+        return create<SolverPdlp>(log_manager);
+    }
+#endif
+#ifdef PDLP_GPU
+    if (solver_config == PDLP_GPU_STR)
+    {
+        return create<SolverPdlpGpu>(log_manager);
     }
 #endif
 #ifdef COIN_OR
