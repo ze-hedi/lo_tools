@@ -29,6 +29,16 @@ if (PDLP_GPU)
     find_library(CUPDLPX_LIBRARY cupdlpx PATHS ${CUPDLPX_ROOT}/build NO_DEFAULT_PATH REQUIRED)
 endif ()
 
+# popso LP/MILP solver, the model is held by HiGHS
+option(POPSO "Use popso solver (needs HIGHS)" OFF)
+if (POPSO)
+    if (NOT HIGHS)
+        message(FATAL_ERROR "POPSO requires HIGHS=ON")
+    endif ()
+    set(POPSO_ROOT "$ENV{HOME}/src/popso" CACHE PATH "popso source tree, built in <root>/build")
+    find_library(POPSO_LIBRARY popso PATHS ${POPSO_ROOT}/build NO_DEFAULT_PATH REQUIRED)
+endif ()
+
 # Kept so the copied modules resolve ${PROJECT_NAME}::xpansion_interfaces
 add_subdirectory(src/xpansion_interfaces)
 add_subdirectory(src/multisolver_interface)

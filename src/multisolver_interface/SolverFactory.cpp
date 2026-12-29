@@ -13,6 +13,9 @@
 #ifdef PDLP_GPU
 #include "SolverPdlpGpu.h"
 #endif
+#ifdef POPSO
+#include "SolverPopso.h"
+#endif
 #include "antares-xpansion/multisolver_interface/SolverConfig.h"
 #include "antares-xpansion/multisolver_interface/SolverFactory.h"
 #include "antares-xpansion/multisolver_interface/SolverXpress.h"
@@ -29,6 +32,7 @@ const char* XPRESS_STR("XPRESS");
 const char* HIGHS_STR("HIGHS");
 const char* PDLP_STR("PDLP");
 const char* PDLP_GPU_STR("PDLP_GPU");
+const char* POPSO_STR("POPSO");
 
 #include "antares-xpansion/xpansion_interfaces/LogUtils.h"
 std::vector<std::string> available_solvers;
@@ -57,6 +61,9 @@ void GetAvailableSolversInternal(std::shared_ptr<ILoggerXpansion> logger)
         {
             available_solvers.emplace_back(PDLP_GPU_STR);
         }
+#endif
+#ifdef POPSO
+        available_solvers.emplace_back(POPSO_STR);
 #endif
     }
 }
@@ -89,6 +96,9 @@ std::vector<std::string> SolverLoader::GetSupportedSolvers()
 #endif
 #ifdef PDLP_GPU
         supported_solvers.emplace_back(PDLP_GPU_STR);
+#endif
+#ifdef POPSO
+        supported_solvers.emplace_back(POPSO_STR);
 #endif
     }
     return supported_solvers;
@@ -186,6 +196,12 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(
         ret = std::make_shared<SolverPdlpGpu>();
     }
 #endif
+#ifdef POPSO
+    else if (solver_config == POPSO_STR)
+    {
+        ret = std::make_shared<SolverPopso>();
+    }
+#endif
 #ifdef COIN_OR
     else if (solver_config == CLP_STR)
     {
@@ -230,6 +246,12 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(const SolverConfig&
     else if (solver_config == PDLP_GPU_STR)
     {
         ret = std::make_shared<SolverPdlpGpu>();
+    }
+#endif
+#ifdef POPSO
+    else if (solver_config == POPSO_STR)
+    {
+        ret = std::make_shared<SolverPopso>();
     }
 #endif
 #ifdef COIN_OR
@@ -285,6 +307,12 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(
     if (solver_config == PDLP_GPU_STR)
     {
         return create<SolverPdlpGpu>(log_manager);
+    }
+#endif
+#ifdef POPSO
+    if (solver_config == POPSO_STR)
+    {
+        return create<SolverPopso>(log_manager);
     }
 #endif
 #ifdef COIN_OR

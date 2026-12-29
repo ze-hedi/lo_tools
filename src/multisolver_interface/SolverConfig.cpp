@@ -32,7 +32,8 @@ void SolverConfig::init(std::string solver_name)
                                                               {"xpress", true},
                                                               {"highs", false},
                                                               {"pdlp", false},
-                                                              {"pdlp_gpu", false}};
+                                                              {"pdlp_gpu", false},
+                                                              {"popso", false}};
     name = std::move(solver_name);
     std::ranges::transform(name, name.begin(), ::tolower);
     if (save_restore_support.find(name) == save_restore_support.end())

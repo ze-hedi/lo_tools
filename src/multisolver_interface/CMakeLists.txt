@@ -66,6 +66,13 @@ IF (PDLP_GPU)
     )
 ENDIF (PDLP_GPU)
 
+#popso
+IF (POPSO)
+    list(APPEND Solver_sources
+            ${CMAKE_CURRENT_LIST_DIR}/SolverPopso.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/private/SolverPopso.h
+    )
+ENDIF (POPSO)
 
 # ---------------------------------------------------------------------------
 # Solver library creation and conditionnal link to internal solvers libraries
@@ -121,6 +128,16 @@ if (PDLP_GPU)
             CUDA::cudart
     )
     target_compile_definitions(solvers PRIVATE PDLP_GPU=true)
+endif ()
+
+#popso
+if (POPSO)
+    target_include_directories(solvers PRIVATE ${POPSO_ROOT}/include)
+    target_link_libraries(solvers
+            PRIVATE
+            ${POPSO_LIBRARY}
+    )
+    target_compile_definitions(solvers PRIVATE POPSO=true)
 endif ()
 
 install(DIRECTORY include/antares-xpansion
