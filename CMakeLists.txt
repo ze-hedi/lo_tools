@@ -50,8 +50,14 @@ if (SIRIUS)
     find_package(sirius_solver CONFIG REQUIRED)
 endif ()
 
-# The static libraries end up in the Python module, a shared library
-if (LO_TOOLS_PYTHON)
+option(LO_TOOLS_JAVA "Build the Java binding (needs JDK 22+ and Maven)" OFF)
+option(LO_TOOLS_C_API "Build the C interface lo_tools_c" ${LO_TOOLS_JAVA})
+if (LO_TOOLS_JAVA AND NOT LO_TOOLS_C_API)
+    message(FATAL_ERROR "LO_TOOLS_JAVA needs LO_TOOLS_C_API")
+endif ()
+
+# The static libraries end up in shared libraries: the Python module and lo_tools_c
+if (LO_TOOLS_PYTHON OR LO_TOOLS_C_API)
     set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 endif ()
 
@@ -69,6 +75,17 @@ option(LO_TOOLS_TESTS "Build the unit tests (downloads GoogleTest)" ON)
 if (LO_TOOLS_TESTS)
     enable_testing()
     add_subdirectory(tests)
+endif ()
+
+if (LO_TOOLS_C_API)
+    if (LO_TOOLS_TESTS)
+        include(GoogleTest)
+    endif ()
+    add_subdirectory(capi)
+endif ()
+
+if (LO_TOOLS_JAVA)
+    add_subdirectory(java)
 endif ()
 
 option(LO_TOOLS_PYTHON "Build the Python bindings (downloads pybind11)" OFF)
