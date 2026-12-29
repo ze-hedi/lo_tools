@@ -25,6 +25,15 @@ jobs:
           python3 -m pip install --user numpy pytest
           g++-13 --version
 
+      # JDK 22+ for the Foreign Function & Memory API of the Java binding
+      - name: Install JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '22'
+          cache: maven
+          cache-dependency-path: java/pom.xml
+
       - name: Cache HiGHS
         id: cache-highs
         uses: actions/cache@v4
@@ -66,7 +75,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$HIGHS_PREFIX" \
             -DHIGHS=ON -DSIRIUS=ON -Dsirius_solver_ROOT="$SIRIUS_PREFIX" -DPDLP_GPU=OFF -DPOPSO=OFF -DCOIN_OR=OFF \
-            -DLO_TOOLS_TESTS=ON -DLO_TOOLS_PYTHON=ON
+            -DLO_TOOLS_TESTS=ON -DLO_TOOLS_PYTHON=ON -DLO_TOOLS_JAVA=ON
 
       - name: Build
         run: cmake --build build
