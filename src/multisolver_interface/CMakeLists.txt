@@ -132,7 +132,10 @@ if (PDLP_GPU)
     # LD_LIBRARY_PATH
     target_link_libraries(solvers
             PRIVATE
-            "$<LINK_LIBRARY:NO_AS_NEEDED,CUDA::cublas,CUDA::cusparse>"
+            "-Wl,--push-state,--no-as-needed"
+            CUDA::cublas
+            CUDA::cusparse
+            "-Wl,--pop-state"
     )
     target_compile_definitions(solvers PRIVATE PDLP_GPU=true)
 endif ()
