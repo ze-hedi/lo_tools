@@ -294,8 +294,12 @@ void SolverXpress::get_obj(double* obj, int first, int last) const
 void SolverXpress::set_obj_to_zero()
 {
     auto ncols = get_ncols();
+    if (ncols == 0)
+    {
+        return;
+    }
     std::vector<double> zeros_val(ncols, 0.0);
-    set_obj(zeros_val.data(), 0, ncols);
+    set_obj(zeros_val.data(), 0, ncols - 1);
 }
 
 void SolverXpress::set_obj(const double* obj, int first, int last)
@@ -403,6 +407,11 @@ std::vector<std::string> SolverXpress::get_names(int type, int first, int last) 
                       LOGLOCATION);
     names_in_one_string = StringManip::trim_in_place(names_in_one_string);
     auto res = StringManip::split(names_in_one_string, '\0');
+    // XPRSgetnames pads each name with spaces to 8 characters
+    for (auto& name: res)
+    {
+        StringManip::trim_in_place(name);
+    }
     return res;
 }
 
@@ -947,6 +956,7 @@ XPRSprob SolverXpress::clone_matrix_to_new_prob() const
     // Allocate arrays for matrixÉZA"QAZ data
     std::vector<char> rowtype(nrows);
     std::vector<double> rhs(nrows);
+    std::vector<double> range(nrows);
     std::vector<double> objcoef(ncols);
     std::vector<int> mstart(ncols + 1);
     std::vector<int> mrwind(nelems);
@@ -958,6 +968,7 @@ XPRSprob SolverXpress::clone_matrix_to_new_prob() const
     // Fill arrays from the source solver
     get_row_type(rowtype.data(), 0, nrows - 1);
     get_rhs(rhs.data(), 0, nrows - 1);
+    get_rhs_range(range.data(), 0, nrows - 1);
     get_obj(objcoef.data(), 0, ncols - 1);
     int nels = 0;
     get_cols(mstart.data(), mrwind.data(), dmatval.data(), nelems, &nels, 0, ncols - 1);
@@ -981,7 +992,7 @@ XPRSprob SolverXpress::clone_matrix_to_new_prob() const
                         nrows,
                         rowtype.data(),
                         rhs.data(),
-                        nullptr, // rng (not used)
+                        range.data(), // read for R rows, XPRSloadlp crashes on nullptr with one
                         objcoef.data(),
                         mstart.data(),
                         nullptr, // collen (not used)
