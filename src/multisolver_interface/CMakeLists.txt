@@ -74,6 +74,14 @@ IF (POPSO)
     )
 ENDIF (POPSO)
 
+#Sirius
+IF (SIRIUS)
+    list(APPEND Solver_sources
+            ${CMAKE_CURRENT_LIST_DIR}/SolverSirius.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/private/SolverSirius.h
+    )
+ENDIF (SIRIUS)
+
 # ---------------------------------------------------------------------------
 # Solver library creation and conditionnal link to internal solvers libraries
 # ---------------------------------------------------------------------------
@@ -148,6 +156,12 @@ if (POPSO)
             ${POPSO_LIBRARY}
     )
     target_compile_definitions(solvers PRIVATE POPSO=true)
+endif ()
+
+#Sirius
+if (SIRIUS)
+    target_link_libraries(solvers PRIVATE sirius_solver)
+    target_compile_definitions(solvers PRIVATE SIRIUS=true)
 endif ()
 
 install(DIRECTORY include/antares-xpansion

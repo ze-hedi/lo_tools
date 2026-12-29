@@ -16,6 +16,9 @@
 #ifdef POPSO
 #include "SolverPopso.h"
 #endif
+#ifdef SIRIUS
+#include "SolverSirius.h"
+#endif
 #include "antares-xpansion/multisolver_interface/SolverConfig.h"
 #include "antares-xpansion/multisolver_interface/SolverFactory.h"
 #include "antares-xpansion/multisolver_interface/SolverXpress.h"
@@ -33,6 +36,7 @@ const char* HIGHS_STR("HIGHS");
 const char* PDLP_STR("PDLP");
 const char* PDLP_GPU_STR("PDLP_GPU");
 const char* POPSO_STR("POPSO");
+const char* SIRIUS_STR("SIRIUS");
 
 #include "antares-xpansion/xpansion_interfaces/LogUtils.h"
 std::vector<std::string> available_solvers;
@@ -64,6 +68,9 @@ void GetAvailableSolversInternal(std::shared_ptr<ILoggerXpansion> logger)
 #endif
 #ifdef POPSO
         available_solvers.emplace_back(POPSO_STR);
+#endif
+#ifdef SIRIUS
+        available_solvers.emplace_back(SIRIUS_STR);
 #endif
     }
 }
@@ -99,6 +106,9 @@ std::vector<std::string> SolverLoader::GetSupportedSolvers()
 #endif
 #ifdef POPSO
         supported_solvers.emplace_back(POPSO_STR);
+#endif
+#ifdef SIRIUS
+        supported_solvers.emplace_back(SIRIUS_STR);
 #endif
     }
     return supported_solvers;
@@ -202,6 +212,12 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(
         ret = std::make_shared<SolverPopso>();
     }
 #endif
+#ifdef SIRIUS
+    else if (solver_config == SIRIUS_STR)
+    {
+        ret = std::make_shared<SolverSirius>();
+    }
+#endif
 #ifdef COIN_OR
     else if (solver_config == CLP_STR)
     {
@@ -252,6 +268,12 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(const SolverConfig&
     else if (solver_config == POPSO_STR)
     {
         ret = std::make_shared<SolverPopso>();
+    }
+#endif
+#ifdef SIRIUS
+    else if (solver_config == SIRIUS_STR)
+    {
+        ret = std::make_shared<SolverSirius>();
     }
 #endif
 #ifdef COIN_OR
@@ -313,6 +335,12 @@ std::shared_ptr<SolverAbstract> SolverFactory::create_solver(
     if (solver_config == POPSO_STR)
     {
         return create<SolverPopso>(log_manager);
+    }
+#endif
+#ifdef SIRIUS
+    if (solver_config == SIRIUS_STR)
+    {
+        return create<SolverSirius>(log_manager);
     }
 #endif
 #ifdef COIN_OR

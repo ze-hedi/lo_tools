@@ -39,6 +39,17 @@ if (POPSO)
     find_library(POPSO_LIBRARY popso PATHS ${POPSO_ROOT}/build NO_DEFAULT_PATH REQUIRED)
 endif ()
 
+# RTE's Sirius LP/MILP solver, the model is held by HiGHS
+option(SIRIUS "Use Sirius solver (needs HIGHS)" OFF)
+if (SIRIUS)
+    if (NOT HIGHS)
+        message(FATAL_ERROR "SIRIUS requires HIGHS=ON")
+    endif ()
+    # sirius_solver_ROOT: the Sirius install directory
+    cmake_policy(SET CMP0074 NEW)
+    find_package(sirius_solver CONFIG REQUIRED)
+endif ()
+
 # The static libraries end up in the Python module, a shared library
 if (LO_TOOLS_PYTHON)
     set(CMAKE_POSITION_INDEPENDENT_CODE ON)
