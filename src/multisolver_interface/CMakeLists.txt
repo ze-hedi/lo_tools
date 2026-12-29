@@ -127,6 +127,13 @@ if (PDLP_GPU)
             ${CUPDLPX_LIBRARY}
             CUDA::cudart
     )
+    # libcupdlpx needs cuBLAS and cuSPARSE but has no RUNPATH to find them: linked here (kept by
+    # --as-needed linkers), executables load them from the CUDA toolkit directory without
+    # LD_LIBRARY_PATH
+    target_link_libraries(solvers
+            PRIVATE
+            "$<LINK_LIBRARY:NO_AS_NEEDED,CUDA::cublas,CUDA::cusparse>"
+    )
     target_compile_definitions(solvers PRIVATE PDLP_GPU=true)
 endif ()
 
