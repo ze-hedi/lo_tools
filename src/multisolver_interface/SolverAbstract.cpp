@@ -24,7 +24,9 @@ bool IsEqual(const T& lhs, const T& rhs, const T& epsilon = std::numeric_limits<
 {
     if constexpr (std::is_floating_point_v<T>)
     {
-        return std::abs(lhs - rhs) <= epsilon * std::max(std::abs(lhs), std::abs(rhs));
+        // lhs == rhs first: inf - inf is NaN, so infinite bounds would never compare equal
+        return lhs == rhs
+               || std::abs(lhs - rhs) <= epsilon * std::max(std::abs(lhs), std::abs(rhs));
     }
     else
     {
