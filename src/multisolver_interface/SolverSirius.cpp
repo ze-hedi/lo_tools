@@ -350,9 +350,22 @@ int SolverSirius::run_sirius(bool integer)
 
     if (!is_mip && sirius_status == SRS_STATUS_UNFEASIBLE && !_feasibility_check)
     {
-        // The dual simplex only says that it found no solution: the LP is unbounded if it is
-        // feasible, which a solve with a zero objective tells
-        return is_feasible(lp) ? UNBOUNDED : INFEASIBLE;
+        // The dual simplex only says that it found no solution. If a solve with a zero objective
+        // finds the LP feasible, it is unbounded, unless every column is bounded: then the first
+        // solve failed on numerics
+        if (!is_feasible(lp))
+        {
+            return INFEASIBLE;
+        }
+        const bool has_unbounded_col
+          = std::ranges::any_of(m.lower, [](double b) { return b <= -SRS_infinite; })
+            || std::ranges::any_of(m.upper, [](double b) { return b >= SRS_infinite; });
+        if (has_unbounded_col)
+        {
+            return UNBOUNDED;
+        }
+        std::cout << "Error : SIRIUS found no solution of a feasible bounded LP" << std::endl;
+        return UNKNOWN;
     }
 
     switch (sirius_status)
