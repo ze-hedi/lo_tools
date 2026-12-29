@@ -31,6 +31,7 @@ target_compile_definitions(lo_tools_tests
         $<$<BOOL:${HIGHS}>:WITH_HIGHS>
         $<$<BOOL:${PDLP_GPU}>:WITH_PDLP_GPU>
         $<$<BOOL:${POPSO}>:WITH_POPSO>
+        $<$<BOOL:${SIRIUS}>:WITH_SIRIUS>
 )
 
 include(GoogleTest)

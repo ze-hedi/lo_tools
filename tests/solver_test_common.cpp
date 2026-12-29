@@ -36,6 +36,11 @@ std::map<std::string, SolverTraits> make_traits()
                        .iteration_limit = false,
                        .log_to_file = false,
                        .algorithms = {"DUAL", "BARRIER"}};
+    // Sirius: dual simplex only, no iteration limit, logs to stdout
+    traits["SIRIUS"] = {.name = "SIRIUS",
+                        .iteration_limit = false,
+                        .log_to_file = false,
+                        .algorithms = {"DUAL"}};
     return traits;
 }
 } // namespace

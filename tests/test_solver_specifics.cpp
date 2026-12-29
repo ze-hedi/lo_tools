@@ -101,3 +101,64 @@ TEST(SolverPdlpGpu, IsOnlyAnLpSolver)
                  NotImplementedFeatureSolverException);
     EXPECT_GT(solver->get_splex_num_of_ite_last(), 0);
 }
+
+TEST(SolverSirius, NoBasisBeforeASolve)
+{
+    CREATE_OR_SKIP(solver, "SIRIUS");
+    small_lp::build(*solver);
+    std::vector<int> rstatus(3);
+    std::vector<int> cstatus(3);
+    EXPECT_THROW(solver->get_basis(rstatus.data(), cstatus.data()), GenericSolverException);
+}
+
+TEST(SolverSirius, NoDualsAfterAMip)
+{
+    CREATE_OR_SKIP(solver, "SIRIUS");
+    knapsack::build(*solver);
+    ASSERT_EQ(solver->solve_mip(), OPTIMAL);
+    std::vector<double> x(4);
+    std::vector<double> duals(1);
+    EXPECT_NO_THROW(solver->get_lp_sol(x.data(), nullptr, nullptr));
+    EXPECT_THROW(solver->get_lp_sol(x.data(), duals.data(), nullptr), GenericSolverException);
+}
+
+TEST(SolverSirius, SolveReadsTheLatestModel)
+{
+    // Each solve copies the HiGHS model into a new Sirius problem
+    CREATE_OR_SKIP(solver, "SIRIUS");
+    small_lp::build(*solver);
+    ASSERT_EQ(solver->solve_lp(), OPTIMAL);
+    EXPECT_NEAR(solver->get_lp_value(), small_lp::optimum, 1e-6);
+    solver->chg_obj({2}, {2.0}); // z now costs 2: same point, objective 12
+    ASSERT_EQ(solver->solve_lp(), OPTIMAL);
+    EXPECT_NEAR(solver->get_lp_value(), 12.0, 1e-6);
+}
+
+TEST(SolverSirius, MipRejectsGeneralIntegers)
+{
+    // The Sirius branch-and-bound only takes binary variables
+    CREATE_OR_SKIP(solver, "SIRIUS");
+    small_lp::build(*solver);
+    solver->chg_col_type({0}, {'I'}); // x in [0, 10]
+    EXPECT_THROW(solver->solve_mip(), NotImplementedFeatureSolverException);
+    EXPECT_EQ(solver->solve_lp(), OPTIMAL); // the relaxation still solves
+}
+
+TEST(SolverSirius, FreeRowIsKept)
+{
+    // A free row becomes an equality with a free slack column: it must not constrain the LP
+    CREATE_OR_SKIP(solver, "SIRIUS");
+    small_lp::build(*solver);
+    std::vector<char> sense{'L'};
+    std::vector<double> rhs{1e20};
+    std::vector<int> start{0, 1};
+    std::vector<int> cols{0};
+    std::vector<double> vals{1.0};
+    solver->add_rows(1, 1, sense.data(), rhs.data(), nullptr, start.data(), cols.data(),
+                     vals.data(), {"free"});
+    ASSERT_EQ(solver->solve_lp(), OPTIMAL);
+    EXPECT_NEAR(solver->get_lp_value(), small_lp::optimum, 1e-6);
+    std::vector<double> x(3), duals(4), reduced_costs(3);
+    solver->get_lp_sol(x.data(), duals.data(), reduced_costs.data());
+    EXPECT_NEAR(duals[3], 0.0, 1e-9);
+}

@@ -19,6 +19,9 @@ std::vector<std::string> compiled_solvers()
 #ifdef WITH_POPSO
     solvers.emplace_back("POPSO");
 #endif
+#ifdef WITH_SIRIUS
+    solvers.emplace_back("SIRIUS");
+#endif
     return solvers;
 }
 
@@ -53,6 +56,9 @@ TEST(SolverLoader, CpuSolversAreAlwaysAvailable)
 #endif
 #ifdef WITH_POPSO
     EXPECT_TRUE(contains(available, "POPSO"));
+#endif
+#ifdef WITH_SIRIUS
+    EXPECT_TRUE(contains(available, "SIRIUS"));
 #endif
 }
 

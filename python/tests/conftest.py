@@ -39,6 +39,7 @@ TRAITS = {
     "PDLP": Traits(tol=1e-3, basis=False, algorithms=["PDLP"]),
     "PDLP_GPU": Traits(tol=1e-3, mip=False, basis=False, algorithms=["PDLP"]),
     "POPSO": Traits(iteration_limit=False),
+    "SIRIUS": Traits(iteration_limit=False, algorithms=["DUAL"]),
 }
 
 AVAILABLE = [s for s in lo_tools.SolverLoader.GetAvailableSolvers() if s in TRAITS]
