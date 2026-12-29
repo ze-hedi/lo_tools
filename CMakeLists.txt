@@ -42,6 +42,11 @@ if (POPSO)
     find_library(POPSO_LIBRARY popso PATHS ${POPSO_ROOT}/build NO_DEFAULT_PATH REQUIRED)
 endif ()
 
+# The static libraries end up in the Python module, a shared library
+if (LO_TOOLS_PYTHON)
+    set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+endif ()
+
 # Kept so the copied modules resolve ${PROJECT_NAME}::xpansion_interfaces
 add_subdirectory(src/xpansion_interfaces)
 add_subdirectory(src/multisolver_interface)
@@ -56,4 +61,9 @@ option(LO_TOOLS_TESTS "Build the unit tests (downloads GoogleTest)" ON)
 if (LO_TOOLS_TESTS)
     enable_testing()
     add_subdirectory(tests)
+endif ()
+
+option(LO_TOOLS_PYTHON "Build the Python bindings (downloads pybind11)" OFF)
+if (LO_TOOLS_PYTHON)
+    add_subdirectory(python)
 endif ()

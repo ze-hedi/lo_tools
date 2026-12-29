@@ -19,7 +19,7 @@ jobs:
       - name: Install toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y gcc-13 g++-13 cmake ninja-build
+          sudo apt-get install -y gcc-13 g++-13 cmake ninja-build python3-dev
           g++-13 --version
 
       - name: Cache HiGHS
@@ -47,7 +47,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$HIGHS_PREFIX" \
             -DHIGHS=ON -DPDLP_GPU=OFF -DPOPSO=OFF -DCOIN_OR=OFF \
-            -DLO_TOOLS_TESTS=ON
+            -DLO_TOOLS_TESTS=ON -DLO_TOOLS_PYTHON=ON
 
       - name: Build
         run: cmake --build build
