@@ -9,7 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 REL_TOL = 1e-4  # objective rel. diff vs reference (first solver) to count as "right"
-COLORS = {"XPRESS": "#2a6fdb", "HIGHS": "#1b9e77", "PDLP": "#d95f02", "PDLP_GPU": "#7570b3", "POPSO": "#e7298a"}
+COLORS = {"XPRESS": "#2a6fdb", "HIGHS": "#1b9e77", "PDLP": "#d95f02", "PDLP_GPU": "#7570b3", "POPSO": "#e7298a", "SIRIUS": "#66a61e"}
 
 
 def parse(path: Path) -> list[dict]:

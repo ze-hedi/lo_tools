@@ -1,7 +1,8 @@
 file: lp2_ieee96_sub10.mps   eps: 1e-06   (rel. diff vs XPRESS)
 solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
-XPRESS         Optimal            0.02     0.004   0.0000000000e+00   0.00e+00        34         -         -
-HIGHS          Optimal            0.04     0.013   0.0000000000e+00   0.00e+00        51         -         -
-PDLP           Optimal            0.04     0.034   0.0000000000e+00   0.00e+00      2480         -         -
-PDLP_GPU       Optimal            0.04     0.307  -2.0221489109e-10   2.02e-10      3200         -         -
-POPSO          Optimal            0.04     0.021   0.0000000000e+00   0.00e+00        45         -         -
+XPRESS         Optimal            0.02     0.005   0.0000000000e+00   0.00e+00        34         -         -
+HIGHS          Optimal            0.05     0.017   0.0000000000e+00   0.00e+00        51         -         -
+PDLP           Optimal            0.05     0.043   0.0000000000e+00   0.00e+00      2480         -         -
+PDLP_GPU       Optimal            0.05     0.436  -2.0221489109e-10   2.02e-10      3200         -         -
+POPSO          Optimal            0.05     0.025   0.0000000000e+00   0.00e+00        45         -         -
+SIRIUS         Optimal            0.04     0.013   0.0000000000e+00   0.00e+00        49         -         -
