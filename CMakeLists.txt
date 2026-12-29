@@ -27,9 +27,6 @@ if (PDLP_GPU)
     find_package(CUDAToolkit REQUIRED)
     set(CUPDLPX_ROOT "$ENV{HOME}/code/pdlp/cuPDLPx" CACHE PATH "cuPDLPx source tree, built in <root>/build")
     find_library(CUPDLPX_LIBRARY cupdlpx PATHS ${CUPDLPX_ROOT}/build NO_DEFAULT_PATH REQUIRED)
-    # $<LINK_LIBRARY:NO_AS_NEEDED,...>: libraries linked even if no symbol of them is used (CMake 3.24)
-    set(CMAKE_LINK_LIBRARY_USING_NO_AS_NEEDED "LINKER:--push-state,--no-as-needed" "<LINK_ITEM>" "LINKER:--pop-state")
-    set(CMAKE_LINK_LIBRARY_USING_NO_AS_NEEDED_SUPPORTED TRUE)
 endif ()
 
 # popso LP/MILP solver, the model is held by HiGHS
