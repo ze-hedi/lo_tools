@@ -11,6 +11,6 @@ pybind11_add_module(lo_tools lo_tools.cpp)
 target_link_libraries(lo_tools PRIVATE antaresXpansion::solvers)
 
 if (LO_TOOLS_TESTS)
-    add_test(NAME python.lo_tools COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test_lo_tools.py)
-    set_tests_properties(python.lo_tools PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lo_tools>")
+    add_test(NAME python.pytest COMMAND ${Python_EXECUTABLE} -m pytest -q -p no:cacheprovider ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    set_tests_properties(python.pytest PROPERTIES ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:lo_tools>")
 endif ()
