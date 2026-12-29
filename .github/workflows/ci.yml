@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    env:
+      CC: gcc-13
+      CXX: g++-13
+      HIGHS_VERSION: v1.11.0
+      HIGHS_PREFIX: ${{ github.workspace }}/deps/highs
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-13 g++-13 cmake ninja-build
+          g++-13 --version
+
+      - name: Cache HiGHS
+        id: cache-highs
+        uses: actions/cache@v4
+        with:
+          path: deps/highs
+          key: highs-${{ env.HIGHS_VERSION }}-gcc13-ubuntu-24.04
+
+      - name: Build HiGHS
+        if: steps.cache-highs.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$HIGHS_VERSION" https://github.com/ERGO-Code/HiGHS.git /tmp/highs
+          cmake -S /tmp/highs -B /tmp/highs/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$HIGHS_PREFIX" \
+            -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF
+          cmake --build /tmp/highs/build
+          cmake --install /tmp/highs/build
+
+      # No CUDA, cuPDLPx, popso, COIN-OR or XPRESS on the runner: HiGHS only
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$HIGHS_PREFIX" \
+            -DHIGHS=ON -DPDLP_GPU=OFF -DPOPSO=OFF -DCOIN_OR=OFF \
+            -DLO_TOOLS_TESTS=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        env:
+          LD_LIBRARY_PATH: ${{ env.HIGHS_PREFIX }}/lib
+        run: ctest --test-dir build --output-on-failure
