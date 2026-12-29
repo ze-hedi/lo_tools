@@ -15,7 +15,16 @@ int main(int argc, char** argv)
 {
     const std::string solver_name = argc > 1 ? argv[1] : "XPRESS";
     SolverFactory factory;
-    auto solver = factory.create_solver(solver_name, SOLVER_TYPE::CONTINUOUS);
+    std::shared_ptr<SolverAbstract> solver;
+    try
+    {
+        solver = factory.create_solver(solver_name, SOLVER_TYPE::CONTINUOUS);
+    }
+    catch (const std::exception& ex)
+    {
+        std::cerr << ex.what() << '\n';
+        return 1;
+    }
     solver->set_output_log_level(0);
 
     // Columns (Xpress minimizes by default: negate the objective)
