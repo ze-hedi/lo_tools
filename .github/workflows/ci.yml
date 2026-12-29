@@ -13,6 +13,8 @@ jobs:
       CXX: g++-13
       HIGHS_VERSION: v1.16.1
       HIGHS_PREFIX: ${{ github.workspace }}/deps/highs
+      SIRIUS_VERSION: antares-integration-v1.9
+      SIRIUS_PREFIX: ${{ github.workspace }}/deps/sirius
     steps:
       - uses: actions/checkout@v4
 
@@ -41,13 +43,29 @@ jobs:
           cmake --build /tmp/highs/build
           cmake --install /tmp/highs/build
 
-      # No CUDA, cuPDLPx, popso, COIN-OR or XPRESS on the runner: HiGHS only
+      - name: Cache Sirius
+        id: cache-sirius
+        uses: actions/cache@v4
+        with:
+          path: deps/sirius
+          key: sirius-${{ env.SIRIUS_VERSION }}-gcc13-ubuntu-24.04
+
+      - name: Build Sirius
+        if: steps.cache-sirius.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch "$SIRIUS_VERSION" https://github.com/rte-france/sirius-solver.git /tmp/sirius
+          cmake -S /tmp/sirius/src -B /tmp/sirius/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$SIRIUS_PREFIX"
+          cmake --build /tmp/sirius/build --target install
+
+      # No CUDA, cuPDLPx, popso, COIN-OR or XPRESS on the runner: HiGHS and Sirius only
       - name: Configure
         run: |
           cmake -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_PREFIX_PATH="$HIGHS_PREFIX" \
-            -DHIGHS=ON -DPDLP_GPU=OFF -DPOPSO=OFF -DCOIN_OR=OFF \
+            -DHIGHS=ON -DSIRIUS=ON -Dsirius_solver_ROOT="$SIRIUS_PREFIX" -DPDLP_GPU=OFF -DPOPSO=OFF -DCOIN_OR=OFF \
             -DLO_TOOLS_TESTS=ON -DLO_TOOLS_PYTHON=ON
 
       - name: Build
@@ -55,5 +73,5 @@ jobs:
 
       - name: Test
         env:
-          LD_LIBRARY_PATH: ${{ env.HIGHS_PREFIX }}/lib
+          LD_LIBRARY_PATH: ${{ env.HIGHS_PREFIX }}/lib:${{ env.SIRIUS_PREFIX }}/lib
         run: ctest --test-dir build --output-on-failure
