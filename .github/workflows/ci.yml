@@ -11,7 +11,7 @@ jobs:
     env:
       CC: gcc-13
       CXX: g++-13
-      HIGHS_VERSION: v1.11.0
+      HIGHS_VERSION: v1.16.1
       HIGHS_PREFIX: ${{ github.workspace }}/deps/highs
     steps:
       - uses: actions/checkout@v4
