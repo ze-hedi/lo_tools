@@ -1,0 +1,8 @@
+Error : UNKNOWN HIGHS STATUS IS : Unknown
+file: lp3_rl_sub57.mps   eps: 1e-06   (rel. diff vs XPRESS)
+solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
+XPRESS         Optimal            0.05     0.028   2.3185619633e-03   0.00e+00       408         -         -
+HIGHS          Optimal            0.10     0.301   3.4865664880e-03   1.17e-03      1557         -         -
+PDLP           Unknown            0.10     4.304                nan        nan     35480         -         -
+PDLP_GPU       Optimal            0.10     2.999   1.3031301098e-03   1.02e-03     55400         -         -
+POPSO          Optimal            0.10     2.381   1.3025437583e-03   1.02e-03      6388         -         -

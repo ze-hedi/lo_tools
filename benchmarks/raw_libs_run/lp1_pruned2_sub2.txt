@@ -1,0 +1,6 @@
+file: lp1_pruned2_sub2.mps   eps: 1e-06   (rel. diff vs highs-simplex)
+solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
+highs-simplex  Optimal            0.01     0.005   0.0000000000e+00   0.00e+00         6   0.0e+00   0.0e+00
+highs-ipm      Optimal            0.01     0.006   0.0000000000e+00   0.00e+00         8   0.0e+00   0.0e+00
+highs-pdlp     Optimal            0.01     0.375  -2.7181481973e-09   2.72e-09        40   6.2e-08   0.0e+00
+cupdlpx        Optimal            0.00     0.159   4.4406038890e-14   4.44e-14       600   0.0e+00   9.6e-08

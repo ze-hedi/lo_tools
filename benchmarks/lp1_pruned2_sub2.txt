@@ -1,0 +1,7 @@
+file: lp1_pruned2_sub2.mps   eps: 1e-06   (rel. diff vs XPRESS)
+solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
+XPRESS         Optimal            0.01     0.001   0.0000000000e+00   0.00e+00         0         -         -
+HIGHS          Optimal            0.01     0.125   0.0000000000e+00   0.00e+00         1         -         -
+PDLP           Optimal            0.01     0.001  -1.5483829779e-09   1.55e-09        40         -         -
+PDLP_GPU       Optimal            0.01     0.178  -8.2686550865e-07   8.27e-07       200         -         -
+POPSO          Optimal            0.02     0.005   0.0000000000e+00   0.00e+00         6         -         -

@@ -1,0 +1,6 @@
+file: lp5_tht400_constraints40.mps   eps: 1e-06   (rel. diff vs highs-simplex)
+solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
+highs-simplex  Optimal            2.63     0.189   0.0000000000e+00   0.00e+00         0   0.0e+00   0.0e+00
+highs-ipm      Optimal            2.63    56.416   0.0000000000e+00   0.00e+00        18   4.1e-10   0.0e+00
+highs-pdlp     Optimal            2.56     0.524   0.0000000000e+00   0.00e+00         0   0.0e+00   0.0e+00
+cupdlpx        Optimal            0.67     0.501   0.0000000000e+00   0.00e+00       200   0.0e+00   0.0e+00
