@@ -1,7 +1,0 @@
-file: lp5_tht400_constraints40.mps   eps: 1e-06   (rel. diff vs XPRESS)
-solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
-XPRESS         Optimal            1.70     0.797   0.0000000000e+00   0.00e+00         0         -         -
-HIGHS          Optimal            3.76     1.243   0.0000000000e+00   0.00e+00         0         -         -
-PDLP           Optimal            3.49     0.521   0.0000000000e+00   0.00e+00         0         -         -
-PDLP_GPU       Optimal            3.51     2.851   0.0000000000e+00   0.00e+00       200         -         -
-POPSO          Optimal            3.88     8.965   0.0000000000e+00   0.00e+00         0         -         -

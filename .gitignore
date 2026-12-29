@@ -3,6 +3,6 @@ build*/
 .vscode/
 .idea/
 *.swp
-benchmarks/*.mps
 __pycache__/
 java/target/
+benchmarks/

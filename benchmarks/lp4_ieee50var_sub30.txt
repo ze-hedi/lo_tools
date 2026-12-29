@@ -1,8 +1,0 @@
-file: lp4_ieee50var_sub30.mps   eps: 1e-06   (rel. diff vs XPRESS)
-solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
-XPRESS         Optimal            0.12     0.050   0.0000000000e+00   0.00e+00       179         -         -
-HIGHS          Optimal            0.25     1.032   0.0000000000e+00   0.00e+00      3890         -         -
-PDLP           Optimal            0.24    11.237  -1.8416688724e-16   1.84e-16     39440         -         -
-PDLP_GPU       Optimal            0.23   370.216   2.0541268465e-10   2.05e-10    831200         -         -
-POPSO          Optimal            0.28     1.164   0.0000000000e+00   0.00e+00      2719         -         -
-SIRIUS         Infeasible         0.28     2.124                nan        nan         0         -         -

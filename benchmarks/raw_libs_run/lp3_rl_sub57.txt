@@ -1,6 +1,0 @@
-file: lp3_rl_sub57.mps   eps: 1e-06   (rel. diff vs highs-simplex)
-solver         status           load_s   solve_s          objective   rel_diff     iters    pr_res    du_res
-highs-simplex  Optimal            0.10     1.410   1.3780457153e-03   0.00e+00      7261   4.5e-08   8.3e-08
-highs-ipm      Optimal            0.10     0.510   1.3025584354e-03   7.55e-05        35   2.0e-08   1.1e-10
-highs-pdlp     Optimal            0.09     5.425   1.3024394606e-03   7.56e-05     43720   1.8e-01   0.0e+00
-cupdlpx        Optimal            0.03     2.703   1.3031301098e-03   7.49e-05     55400   9.7e-07   1.1e-10
